@@ -1,4 +1,4 @@
-import { useSubscriptions } from "../hooks/useSubscriptions.js";
+import { useSubscriptions } from "../../data/hooks/useSubscriptions.js";
 import { CreateSubscription } from "./CreateSubscription.jsx";
 import { SubscriptionCard } from "./SubscriptionCard.jsx";
 import {

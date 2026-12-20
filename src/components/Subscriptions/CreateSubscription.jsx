@@ -1,7 +1,10 @@
 import { useState } from "react";
-import { useCreateSubscription } from "../hooks/useSubscriptions.js";
-import { ACCENT_COLORS, CATEGORIES } from "../model/Subscription.js";
-import { getTodayInputValue } from "../utils/formatters.js";
+import { ACCENT_COLORS, CATEGORIES } from "../../data/entity/Subscription.js";
+import { useCreateSubscription } from "../../data/hooks/useSubscriptions.js";
+import { getTodayInputValue } from "../../utils/formatters.js";
+import { Button } from "../common/Button.jsx";
+import { Input } from "../common/Input.jsx";
+import { Select } from "../common/Select.jsx";
 import {
     BottomRow,
     ColorDot,
@@ -10,9 +13,6 @@ import {
     FieldsGrid,
     FormCard,
     FormTitle,
-    Input,
-    Select,
-    SubmitButton,
 } from "./CreateSubscriptionStyle.jsx";
 
 export const CreateSubscription = () => {
@@ -126,7 +126,13 @@ export const CreateSubscription = () => {
                     ))}
                 </ColorPicker>
 
-                <SubmitButton type="submit">Добавить</SubmitButton>
+                <Button
+                    type="submit"
+                    $variant="primary"
+                    disabled={createMutation.isPending}
+                >
+                    Добавить
+                </Button>
             </BottomRow>
         </FormCard>
     );

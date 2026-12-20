@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Button } from "../common/Button.jsx";
 
 export const Card = styled.article`
     background: #ffffff;
@@ -30,6 +31,13 @@ export const ServiceInfo = styled.div`
     gap: 12px;
 `;
 
+export const ServiceMeta = styled.div`
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+`;
+
 export const ServiceAvatar = styled.div`
     width: 40px;
     height: 40px;
@@ -47,16 +55,6 @@ export const ServiceAvatar = styled.div`
 export const Name = styled.h3`
     font-size: 16px;
     color: #0f172a;
-`;
-
-export const CategoryBadge = styled.span`
-    display: inline-block;
-    margin-top: 3px;
-    font-size: 12px;
-    color: #475569;
-    background: #f1f5f9;
-    padding: 2px 8px;
-    border-radius: 999px;
 `;
 
 export const PriceBlock = styled.div`
@@ -83,34 +81,16 @@ export const PaymentRow = styled.div`
     color: #475569;
 `;
 
-export const DaysBadge = styled.span`
-    font-weight: 600;
-    font-size: 12px;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: ${({ $urgent }) => ($urgent ? "#fee2e2" : "#e0f2fe")};
-    color: ${({ $urgent }) => ($urgent ? "#b91c1c" : "#0369a1")};
-`;
-
 export const ActionsRow = styled.div`
     display: flex;
     gap: 8px;
     margin-top: auto;
 `;
 
-export const ActionButton = styled.button`
+export const CardButton = styled(Button)`
     flex: 1;
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: ${({ $danger }) => ($danger ? "#b91c1c" : "#0f172a")};
     border-radius: 8px;
     padding: 7px 10px;
     font-size: 13px;
     font-weight: 500;
-    cursor: pointer;
-
-    &:hover {
-        background: ${({ $danger }) => ($danger ? "#fef2f2" : "#f1f5f9")};
-        border-color: ${({ $danger }) => ($danger ? "#fca5a5" : "#94a3b8")};
-    }
 `;

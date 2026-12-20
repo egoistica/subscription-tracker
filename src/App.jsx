@@ -1,26 +1,22 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
-import styled from "styled-components";
-import { SubscriptionsSection } from "./subscriptions/SubscriptionsSection.jsx";
-import { SummarySection } from "./summary/SummarySection.jsx";
+import { Root } from "./components/Root/Root.jsx";
+import { SubscriptionsSection } from "./components/Subscriptions/SubscriptionsSection.jsx";
+import { SummarySection } from "./components/Summary/SummarySection.jsx";
+import { GlobalStyle } from "./GlobalStyle.jsx";
 
-const MainContainer = styled.div`
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 32px 20px 48px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-`;
+const queryClient = new QueryClient();
 
-function App() {
-  const [filter, setFilter] = useState("all");
+export default function App() {
+    const [filter, setFilter] = useState("all");
 
-  return (
-      <MainContainer>
-        <SummarySection filter={filter} onFilterChange={setFilter} />
-        <SubscriptionsSection filter={filter} />
-      </MainContainer>
-  );
+    return (
+        <QueryClientProvider client={queryClient}>
+            <GlobalStyle />
+            <Root>
+                <SummarySection filter={filter} onFilterChange={setFilter} />
+                <SubscriptionsSection filter={filter} />
+            </Root>
+        </QueryClientProvider>
+    );
 }
-
-export default App;

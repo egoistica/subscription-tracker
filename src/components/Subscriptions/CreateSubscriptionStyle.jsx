@@ -29,23 +29,6 @@ export const Field = styled.label`
     color: #475569;
 `;
 
-export const Input = styled.input`
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 14px;
-    color: #0f172a;
-`;
-
-export const Select = styled.select`
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 14px;
-    color: #0f172a;
-    background: #ffffff;
-`;
-
 export const BottomRow = styled.div`
     display: flex;
     justify-content: space-between;
@@ -68,20 +51,5 @@ export const ColorDot = styled.button`
     background: ${({ $color }) => $color};
     cursor: pointer;
     box-shadow: ${({ $selected }) =>
-    $selected ? "0 0 0 2px #ffffff inset" : "none"};
-`;
-
-export const SubmitButton = styled.button`
-    background: #0f172a;
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 18px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-
-    &:hover {
-        background: #1e293b;
-    }
+            $selected ? "0 0 0 2px #ffffff inset" : "none"};
 `;

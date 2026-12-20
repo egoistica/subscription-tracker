@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Button } from "../common/Button.jsx";
 
 export const Section = styled.header`
     display: flex;
@@ -57,18 +58,17 @@ export const FilterBar = styled.div`
     flex-wrap: wrap;
 `;
 
-export const FilterButton = styled.button`
-    border: 1px solid ${({ $isActive }) => ($isActive ? "#0f172a" : "#cbd5e1")};
-    background: ${({ $isActive }) => ($isActive ? "#0f172a" : "#ffffff")};
-    color: ${({ $isActive }) => ($isActive ? "#ffffff" : "#334155")};
+export const FilterButton = styled(Button)`
     border-radius: 999px;
     padding: 7px 14px;
     font-size: 14px;
     font-weight: 500;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
+    border-color: ${({ $isActive }) => ($isActive ? "#0f172a" : "#cbd5e1")};
+    background: ${({ $isActive }) => ($isActive ? "#0f172a" : "#ffffff")};
+    color: ${({ $isActive }) => ($isActive ? "#ffffff" : "#334155")};
 
-    &:hover {
+    &:hover:not(:disabled) {
+        background: ${({ $isActive }) => ($isActive ? "#0f172a" : "#f1f5f9")};
         border-color: #0f172a;
     }
 `;

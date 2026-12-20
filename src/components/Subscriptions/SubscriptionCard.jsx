@@ -1,27 +1,27 @@
 import {
     useDeleteSubscription,
     useToggleSubscription,
-} from "../hooks/useSubscriptions.js";
+} from "../../data/hooks/useSubscriptions.js";
 import {
     formatDate,
     formatPrice,
     getDaysLabel,
     getDaysUntil,
-} from "../utils/formatters.js";
+} from "../../utils/formatters.js";
+import { Badge } from "../common/Badge.jsx";
 import {
-    ActionButton,
     ActionsRow,
     Card,
+    CardButton,
     CardTop,
-    CategoryBadge,
     CycleLabel,
-    DaysBadge,
     Name,
     PaymentRow,
     Price,
     PriceBlock,
     ServiceAvatar,
     ServiceInfo,
+    ServiceMeta,
 } from "./SubscriptionCardStyle.jsx";
 
 export const SubscriptionCard = ({ subscription }) => {
@@ -30,6 +30,7 @@ export const SubscriptionCard = ({ subscription }) => {
 
     const daysLeft = getDaysUntil(subscription.nextPaymentDate);
     const isUrgent = subscription.isActive && daysLeft <= 3;
+    const isBusy = toggleMutation.isPending || deleteMutation.isPending;
 
     return (
         <Card
@@ -41,10 +42,10 @@ export const SubscriptionCard = ({ subscription }) => {
                     <ServiceAvatar $accentColor={subscription.accentColor}>
                         {subscription.name.charAt(0).toUpperCase()}
                     </ServiceAvatar>
-                    <div>
+                    <ServiceMeta>
                         <Name>{subscription.name}</Name>
-                        <CategoryBadge>{subscription.category}</CategoryBadge>
-                    </div>
+                        <Badge $tone="neutral">{subscription.category}</Badge>
+                    </ServiceMeta>
                 </ServiceInfo>
 
                 <PriceBlock>
@@ -58,28 +59,31 @@ export const SubscriptionCard = ({ subscription }) => {
             <PaymentRow>
                 <span>Списание: {formatDate(subscription.nextPaymentDate)}</span>
                 {subscription.isActive ? (
-                    <DaysBadge $urgent={isUrgent}>
+                    <Badge $tone={isUrgent ? "danger" : "info"}>
                         {getDaysLabel(daysLeft)}
-                    </DaysBadge>
+                    </Badge>
                 ) : (
                     <span>На паузе</span>
                 )}
             </PaymentRow>
 
             <ActionsRow>
-                <ActionButton
+                <CardButton
                     type="button"
+                    $variant="secondary"
+                    disabled={isBusy}
                     onClick={() => toggleMutation.mutate(subscription.id)}
                 >
                     {subscription.isActive ? "На паузу" : "Возобновить"}
-                </ActionButton>
-                <ActionButton
+                </CardButton>
+                <CardButton
                     type="button"
-                    $danger={true}
+                    $variant="danger"
+                    disabled={isBusy}
                     onClick={() => deleteMutation.mutate(subscription.id)}
                 >
                     Удалить
-                </ActionButton>
+                </CardButton>
             </ActionsRow>
         </Card>
     );

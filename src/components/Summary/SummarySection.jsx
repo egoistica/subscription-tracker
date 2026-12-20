@@ -1,5 +1,5 @@
-import { useSubscriptions } from "../hooks/useSubscriptions.js";
-import { formatPrice, getDaysLabel, getDaysUntil } from "../utils/formatters.js";
+import { useSubscriptions } from "../../data/hooks/useSubscriptions.js";
+import { formatPrice, getDaysLabel, getDaysUntil } from "../../utils/formatters.js";
 import {
     FilterBar,
     FilterButton,
@@ -24,10 +24,10 @@ export const SummarySection = ({ filter, onFilterChange }) => {
 
     const activeItems = subscriptions.filter((sub) => sub.isActive);
 
-    const monthlyTotal = activeItems.reduce((sum, sub) => {
-        const monthly = sub.cycle === "year" ? sub.price / 12 : sub.price;
-        return sum + monthly;
-    }, 0);
+    const monthlyTotal = activeItems.reduce(
+        (sum, sub) => sum + sub.monthlyPrice,
+        0
+    );
 
     const yearlyTotal = monthlyTotal * 12;
 
